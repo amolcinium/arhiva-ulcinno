@@ -11,8 +11,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.3.3",
-    "@supabase/supabase-js": "^2.117.2",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@supabase/supabase-js": "^2.120.0",
     "astro": "^7.3.5",
     "tailwindcss": "^3.4.19"
   },
