@@ -28,10 +28,20 @@ jobs:
 
       - name: build
         if: steps.meta.outputs.package-ecosystem == 'npm_and_yarn'
-        working-directory: .${{ steps.meta.outputs.directory }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Gradi SVAKI folder čiji package.json/lock PR mijenja, ne samo `directory` iz metapodataka:
+        # za grupni PR preko više foldera taj izlaz nosi samo jedan, pa je 09.12.2026 (#45,
+        # yardgroup-web) spojen PR koji je oborio gradnju Studija — proba je gradila samo korijen.
         run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
-          npm run build --if-present
+          dirs=$(gh pr diff ${{ github.event.pull_request.number }} -R ${{ github.repository }} --name-only \
+            | grep -E '(^|/)package(-lock)?\.json$' | xargs -r -n1 dirname | sort -u)
+          [ -n "$dirs" ] || dirs=".${{ steps.meta.outputs.directory }}"
+          for d in $dirs; do
+            echo "::group::build $d"
+            ( cd "$d" && { if [ -f package-lock.json ]; then npm ci; else npm install; fi; } && npm run build --if-present ) || { echo "::error::build pao u $d"; exit 1; }
+            echo "::endgroup::"
+          done
 
       - name: oznaka
         if: steps.meta.outputs.update-type != 'version-update:semver-major'
