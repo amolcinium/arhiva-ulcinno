@@ -93,9 +93,9 @@ const { count: recentCount } = await supabase
             <a href={`/?source=${src}`} class="w-52 shrink-0 text-right text-ink/80 hover:text-venetian truncate" title={SOURCE_LABELS[src] ?? src}>
               {SOURCE_LABELS[src] ?? src}
             </a>
-            <div class="flex-1 bg-gold/10 rounded-sm overflow-hidden h-5">
+            <div class="flex-1 bg-gold/10 rounded-xs overflow-hidden h-5">
               <div
-                class="h-5 bg-venetian/70 rounded-sm transition-all"
+                class="h-5 bg-venetian/70 rounded-xs transition-all"
                 style={`width:${Math.round((n / maxSourceCount) * 100)}%`}
               />
             </div>
@@ -146,9 +146,9 @@ const { count: recentCount } = await supabase
             <a href={`/?location=${loc}`} class="w-52 shrink-0 text-right text-ink/80 hover:text-venetian truncate" title={locationLabel(loc)}>
               {locationLabel(loc)}
             </a>
-            <div class="flex-1 bg-gold/10 rounded-sm overflow-hidden h-5">
+            <div class="flex-1 bg-gold/10 rounded-xs overflow-hidden h-5">
               <div
-                class="h-5 bg-blue-600/60 rounded-sm"
+                class="h-5 bg-blue-600/60 rounded-xs"
                 style={`width:${Math.round((n / maxLocCount) * 100)}%`}
               />
             </div>
@@ -164,7 +164,7 @@ const { count: recentCount } = await supabase
         <h2 class="text-xl font-semibold mb-4 border-b border-gold/40 pb-2">Slabo pokriveni izvori (&lt;30 zapisa)</h2>
         <div class="flex flex-wrap gap-2 font-sans text-sm">
           {thinSources.map(([src, n]) => (
-            <a href={`/?source=${src}`} class="px-3 py-1 border border-gold/40 bg-white/60 rounded-sm hover:border-venetian hover:text-venetian">
+            <a href={`/?source=${src}`} class="px-3 py-1 border border-gold/40 bg-white/60 rounded-xs hover:border-venetian hover:text-venetian">
               {SOURCE_LABELS[src] ?? src}: <strong>{n}</strong>
             </a>
           ))}

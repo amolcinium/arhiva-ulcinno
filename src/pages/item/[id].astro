@@ -28,7 +28,7 @@ function highlight(text: string | null | undefined, terms: string[]): string {
   const sorted = [...new Set(terms.filter(t => t.length >= 3))].sort((a, b) => b.length - a.length);
   for (const term of sorted) {
     const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    out = out.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="bg-gold/40 px-0.5 rounded">$1</mark>');
+    out = out.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="bg-gold/40 px-0.5 rounded-sm">$1</mark>');
   }
   return out;
 }
@@ -70,16 +70,16 @@ const TOPIC_LABELS: Record<string, string> = {
 
     <header class="mb-6 pb-6 border-b-2 border-gold/40">
       <div class="flex flex-wrap gap-2 mb-3 text-xs font-sans">
-        <span class="px-2 py-0.5 bg-venetian/10 text-venetian rounded font-medium">{sourceLabel}</span>
+        <span class="px-2 py-0.5 bg-venetian/10 text-venetian rounded-sm font-medium">{sourceLabel}</span>
         {SOURCE_COUNTRIES[item.source] && (
-          <span class="px-2 py-0.5 bg-ink/5 text-ink/70 rounded" title={SOURCE_COUNTRIES[item.source].country}>
+          <span class="px-2 py-0.5 bg-ink/5 text-ink/70 rounded-sm" title={SOURCE_COUNTRIES[item.source].country}>
             {SOURCE_COUNTRIES[item.source].flag} {SOURCE_COUNTRIES[item.source].country}
           </span>
         )}
-        {dateLabel && <span class="px-2 py-0.5 bg-ink/10 rounded">{dateLabel}</span>}
-        {locationLabel && <span class="px-2 py-0.5 bg-ottoman/10 text-ottoman rounded">📍 {locationLabel}</span>}
-        {item.doc_type && <span class="px-2 py-0.5 bg-gold/20 rounded">{item.doc_type}</span>}
-        {item.language && <span class="px-2 py-0.5 bg-ink/10 rounded">{item.language}</span>}
+        {dateLabel && <span class="px-2 py-0.5 bg-ink/10 rounded-sm">{dateLabel}</span>}
+        {locationLabel && <span class="px-2 py-0.5 bg-ottoman/10 text-ottoman rounded-sm">📍 {locationLabel}</span>}
+        {item.doc_type && <span class="px-2 py-0.5 bg-gold/20 rounded-sm">{item.doc_type}</span>}
+        {item.language && <span class="px-2 py-0.5 bg-ink/10 rounded-sm">{item.language}</span>}
       </div>
       <h1 class="text-3xl md:text-4xl font-semibold leading-tight" set:html={highlightedTitle}></h1>
       {item.author && <p class="mt-2 text-lg italic text-ink/70" set:html={highlight(item.author, queryTerms)}></p>}
@@ -90,7 +90,7 @@ const TOPIC_LABELS: Record<string, string> = {
       <div class="md:col-span-2 space-y-6">
         {item.thumbnail_url && (
           <img src={item.thumbnail_url} alt={item.title} loading="lazy"
-               class="max-w-full md:max-w-md border-2 border-gold/40 rounded-sm shadow-md" />
+               class="max-w-full md:max-w-md border-2 border-gold/40 rounded-xs shadow-md" />
         )}
 
         {item.snippet && (
@@ -101,14 +101,14 @@ const TOPIC_LABELS: Record<string, string> = {
         )}
 
         {(item.metadata as any)?.ai_summary && (
-          <section class="border-l-4 border-venetian bg-venetian/5 p-5 rounded-sm">
+          <section class="border-l-4 border-venetian bg-venetian/5 p-5 rounded-xs">
             <h2 class="font-sans text-sm uppercase tracking-wider text-venetian mb-2">🤖 AI rezime — zašto je relevantno</h2>
             <p class="text-base leading-relaxed italic">{(item.metadata as any).ai_summary}</p>
           </section>
         )}
 
         {(item.metadata as any)?.mentions && (
-          <section class="border border-gold/40 rounded-sm bg-white/40 p-5">
+          <section class="border border-gold/40 rounded-xs bg-white/40 p-5">
             <h2 class="font-sans text-sm uppercase tracking-wider text-ink/60 mb-3">📍 Pojavljivanja u dokumentu</h2>
             {(() => {
               const m = (item.metadata as any).mentions;
@@ -125,7 +125,7 @@ const TOPIC_LABELS: Record<string, string> = {
                     <div class="mb-4 flex flex-wrap gap-2 text-xs font-sans">
                       <span class="text-ink/60">Po varijanti imena:</span>
                       {Object.entries(m.by_term).map(([term, count]) => (
-                        <span class="px-2 py-0.5 bg-gold/20 rounded">
+                        <span class="px-2 py-0.5 bg-gold/20 rounded-sm">
                           <strong>{term}</strong>: {count as number}×
                         </span>
                       ))}
@@ -136,7 +136,7 @@ const TOPIC_LABELS: Record<string, string> = {
                     <div class="mb-4 flex flex-wrap gap-2 text-xs font-sans">
                       <span class="text-ink/60">Teme:</span>
                       {Object.entries(m.topics_summary).map(([topic, n]) => (
-                        <span class="px-2 py-0.5 bg-ottoman/15 text-ottoman rounded">
+                        <span class="px-2 py-0.5 bg-ottoman/15 text-ottoman rounded-sm">
                           {topicLabels[topic] ?? topic} ({n as number})
                         </span>
                       ))}
@@ -149,10 +149,10 @@ const TOPIC_LABELS: Record<string, string> = {
                     return (
                       <div class="mb-4">
                         <div class="text-xs font-sans text-ink/60 mb-1">Distribucija po dokumentu (od početka do kraja, {m.n_pages_total} strana):</div>
-                        <div class="flex items-end gap-px h-12 bg-white/40 border border-gold/40 rounded-sm p-1" title="Klaster pominjanja po dijelu dokumenta">
+                        <div class="flex items-end gap-px h-12 bg-white/40 border border-gold/40 rounded-xs p-1" title="Klaster pominjanja po dijelu dokumenta">
                           {sl.map((v: number) => {
                             const h = Math.max(4, Math.round((v / slMax) * 100));
-                            return <div class="flex-1 bg-venetian/70 rounded-sm" style={`height:${h}%`} title={`${v} pominjanja`} />;
+                            return <div class="flex-1 bg-venetian/70 rounded-xs" style={`height:${h}%`} title={`${v} pominjanja`} />;
                           })}
                         </div>
                       </div>
@@ -169,7 +169,7 @@ const TOPIC_LABELS: Record<string, string> = {
                           {tw.map((wn: any) => {
                             const w = wn[0]; const n = wn[1];
                             const size = 0.75 + (n / twMax) * 0.5;
-                            return <span class="inline-block px-2 py-0.5 bg-gold/15 rounded" style={`font-size:${size}rem`}>{w} <span class="text-ink/50 text-xs">({n})</span></span>;
+                            return <span class="inline-block px-2 py-0.5 bg-gold/15 rounded-sm" style={`font-size:${size}rem`}>{w} <span class="text-ink/50 text-xs">({n})</span></span>;
                           })}
                         </div>
                       </div>
@@ -200,7 +200,7 @@ const TOPIC_LABELS: Record<string, string> = {
                               {p.topics && p.topics.length > 0 && (
                                 <span class="flex gap-1">
                                   {p.topics.map((t: string) => (
-                                    <span class="text-xs px-1.5 py-0.5 bg-ottoman/10 text-ottoman rounded">
+                                    <span class="text-xs px-1.5 py-0.5 bg-ottoman/10 text-ottoman rounded-sm">
                                       {topicLabels[t] ?? t}
                                     </span>
                                   ))}
@@ -221,7 +221,7 @@ const TOPIC_LABELS: Record<string, string> = {
           </section>
         )}
 
-        <section class="p-4 bg-gold/10 border border-gold/40 rounded-sm">
+        <section class="p-4 bg-gold/10 border border-gold/40 rounded-xs">
           <a href={`/transkript/${item.id}`} class="flex items-center gap-3 group">
             <span class="text-3xl">📖</span>
             <div class="flex-1">
@@ -243,12 +243,12 @@ const TOPIC_LABELS: Record<string, string> = {
               <h2 class="font-sans text-sm uppercase tracking-wider text-ink/60">Full transcript dokumenta</h2>
               {(item.metadata as any)?.transcript_cg ? (
                 <button id="toggle-cg-btn" type="button"
-                        class="text-xs font-sans px-3 py-1 bg-venetian text-parchment rounded-sm hover:bg-venetian/90">
+                        class="text-xs font-sans px-3 py-1 bg-venetian text-parchment rounded-xs hover:bg-venetian/90">
                   🇲🇪 Prikaži CG prevod
                 </button>
               ) : (
                 <button id="translate-cg-btn" type="button"
-                        class="text-xs font-sans px-3 py-1 border border-gold/40 bg-white/60 rounded-sm hover:bg-white/90 hover:border-venetian">
+                        class="text-xs font-sans px-3 py-1 border border-gold/40 bg-white/60 rounded-xs hover:bg-white/90 hover:border-venetian">
                   📜 Prevedi na CG
                 </button>
               )}
@@ -257,24 +257,24 @@ const TOPIC_LABELS: Record<string, string> = {
               <summary class="cursor-pointer text-sm font-sans text-ink/60 hover:text-venetian mb-2">
                 Tekst je {item.full_text.length} karaktera. Klikni da otvoriš/zatvoriš.
               </summary>
-              <div id="transcript-original" class="bg-white/40 p-4 border border-gold/40 rounded-sm max-h-[600px] overflow-y-auto">
+              <div id="transcript-original" class="bg-white/40 p-4 border border-gold/40 rounded-xs max-h-[600px] overflow-y-auto">
                 <pre class="text-sm font-mono whitespace-pre-wrap leading-relaxed" set:html={highlightedFullText}></pre>
               </div>
             </details>
             {(item.metadata as any)?.transcript_cg && (
-              <div id="transcript-cg" class="hidden bg-parchment/60 p-4 border border-venetian/40 rounded-sm max-h-[600px] overflow-y-auto">
+              <div id="transcript-cg" class="hidden bg-parchment/60 p-4 border border-venetian/40 rounded-xs max-h-[600px] overflow-y-auto">
                 <p class="text-xs font-sans uppercase tracking-wider text-venetian mb-2">Prevod na crnogorski (Claude AI)</p>
                 <div class="text-base leading-relaxed" set:html={highlight((item.metadata as any).transcript_cg, queryTerms)}></div>
               </div>
             )}
-            <div id="translate-status" class="hidden mt-3 p-3 bg-gold/10 border border-gold/40 rounded-sm font-sans text-sm"></div>
+            <div id="translate-status" class="hidden mt-3 p-3 bg-gold/10 border border-gold/40 rounded-xs font-sans text-sm"></div>
           </section>
         )}
 
         {hasIiif && (
           <section>
             <h2 class="font-sans text-sm uppercase tracking-wider text-ink/60 mb-2">IIIF Viewer</h2>
-            <div class="aspect-video border-2 border-gold/40 rounded-sm overflow-hidden bg-ink/5">
+            <div class="aspect-video border-2 border-gold/40 rounded-xs overflow-hidden bg-ink/5">
               <iframe
                 src={miradorUrl}
                 title={`Mirador viewer for ${item.title}`}
@@ -294,19 +294,19 @@ const TOPIC_LABELS: Record<string, string> = {
         <section class="pt-4 border-t border-gold/40" id="cite-section">
           <h2 class="font-sans text-sm uppercase tracking-wider text-ink/60 mb-3">Citiraj</h2>
           <div class="flex flex-wrap gap-2 mb-3" id="cite-buttons">
-            <button data-fmt="bibtex" class="cite-btn px-3 py-1 border border-gold/40 bg-white/60 rounded-sm text-sm font-sans hover:bg-white/90 hover:border-venetian transition">
+            <button data-fmt="bibtex" class="cite-btn px-3 py-1 border border-gold/40 bg-white/60 rounded-xs text-sm font-sans hover:bg-white/90 hover:border-venetian transition">
               BibTeX
             </button>
-            <button data-fmt="apa" class="cite-btn px-3 py-1 border border-gold/40 bg-white/60 rounded-sm text-sm font-sans hover:bg-white/90 hover:border-venetian transition">
+            <button data-fmt="apa" class="cite-btn px-3 py-1 border border-gold/40 bg-white/60 rounded-xs text-sm font-sans hover:bg-white/90 hover:border-venetian transition">
               APA
             </button>
-            <button data-fmt="chicago" class="cite-btn px-3 py-1 border border-gold/40 bg-white/60 rounded-sm text-sm font-sans hover:bg-white/90 hover:border-venetian transition">
+            <button data-fmt="chicago" class="cite-btn px-3 py-1 border border-gold/40 bg-white/60 rounded-xs text-sm font-sans hover:bg-white/90 hover:border-venetian transition">
               Chicago
             </button>
           </div>
           <div id="cite-output" class="hidden">
-            <pre id="cite-pre" class="bg-white/60 border border-gold/40 rounded-sm p-3 text-xs font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
-            <button id="cite-copy-btn" class="mt-2 text-xs font-sans px-3 py-1 border border-gold/40 bg-white/60 rounded-sm hover:bg-white/90 hover:border-venetian transition">
+            <pre id="cite-pre" class="bg-white/60 border border-gold/40 rounded-xs p-3 text-xs font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+            <button id="cite-copy-btn" class="mt-2 text-xs font-sans px-3 py-1 border border-gold/40 bg-white/60 rounded-xs hover:bg-white/90 hover:border-venetian transition">
               Kopiraj
             </button>
           </div>
@@ -314,17 +314,17 @@ const TOPIC_LABELS: Record<string, string> = {
 
         <section class="flex flex-wrap gap-3 pt-4 border-t border-gold/40">
           <a href={item.url_original} target="_blank" rel="noopener"
-             class="px-4 py-2 bg-venetian text-parchment rounded-sm font-sans font-medium hover:bg-venetian/90 transition">
+             class="px-4 py-2 bg-venetian text-parchment rounded-xs font-sans font-medium hover:bg-venetian/90 transition">
             Otvori original na {sourceLabel} ↗
           </a>
           {item.url_iiif && (
             <a href={item.url_iiif} target="_blank" rel="noopener"
-               class="px-4 py-2 border border-gold/40 bg-white/40 rounded-sm font-sans hover:bg-white/80 transition">
+               class="px-4 py-2 border border-gold/40 bg-white/40 rounded-xs font-sans hover:bg-white/80 transition">
               IIIF manifest JSON
             </a>
           )}
           <a href="javascript:history.back()"
-             class="px-4 py-2 border border-gold/40 bg-white/40 rounded-sm font-sans hover:bg-white/80 transition">
+             class="px-4 py-2 border border-gold/40 bg-white/40 rounded-xs font-sans hover:bg-white/80 transition">
             ← Nazad
           </a>
           <button type="button" class="hide-btn hidden ml-auto px-4 py-2 text-ink/60 hover:text-venetian text-sm font-sans" data-id={item.id}>
@@ -334,7 +334,7 @@ const TOPIC_LABELS: Record<string, string> = {
       </div>
 
       <aside class="space-y-6 font-sans text-sm">
-        <div class="p-4 bg-white/40 border border-gold/40 rounded-sm">
+        <div class="p-4 bg-white/40 border border-gold/40 rounded-xs">
           <h3 class="text-xs uppercase tracking-wider text-ink/60 mb-3">Detalji</h3>
           <dl class="space-y-2">
             <div>
@@ -376,7 +376,7 @@ const TOPIC_LABELS: Record<string, string> = {
                 <dt class="text-ink/60 text-xs">Tagovi</dt>
                 <dd class="flex flex-wrap gap-1 mt-1">
                   {item.tags.map((t) => (
-                    <a href={`/?location=${t}`} class="px-2 py-0.5 bg-ink/10 rounded text-xs hover:bg-venetian/10 hover:text-venetian">{t}</a>
+                    <a href={`/?location=${t}`} class="px-2 py-0.5 bg-ink/10 rounded-sm text-xs hover:bg-venetian/10 hover:text-venetian">{t}</a>
                   ))}
                 </dd>
               </div>
@@ -389,7 +389,7 @@ const TOPIC_LABELS: Record<string, string> = {
         </div>
 
         {related.length > 0 && (
-          <div class="p-4 bg-white/40 border border-gold/40 rounded-sm">
+          <div class="p-4 bg-white/40 border border-gold/40 rounded-xs">
             <h3 class="text-xs uppercase tracking-wider text-ink/60 mb-3">
               Slični rezultati ({related.length})
             </h3>
