@@ -1,0 +1,43 @@
+name: zavisnosti-proba
+# PLAN-azurnost-automatski-2026-12-09 (Ardi 09.12.2026: „da uvijek bude na zadnjoj verziji").
+# Dependabot PR → build u folderu koji PR mijenja. Zelen build + nije major → oznaka
+# `zavisnosti-spremno`. Spaja `zavisnosti-spoji` sa laptopa (Ardijev nalog, pa deploy
+# workflowi na main rade normalno), ne ova akcija. Major ostaje otvoren za odluku.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  proba:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        if: steps.meta.outputs.package-ecosystem == 'npm_and_yarn'
+        with:
+          node-version: lts/*
+
+      - name: build
+        if: steps.meta.outputs.package-ecosystem == 'npm_and_yarn'
+        working-directory: .${{ steps.meta.outputs.directory }}
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm run build --if-present
+
+      - name: oznaka
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TIP: ${{ steps.meta.outputs.update-type }}
+        run: |
+          echo "tip izmjene: ${TIP:-nepoznat}"
+          gh pr edit ${{ github.event.pull_request.number }} -R ${{ github.repository }} --add-label zavisnosti-spremno

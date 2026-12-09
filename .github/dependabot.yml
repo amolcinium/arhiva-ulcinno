@@ -1,0 +1,25 @@
+# PLAN-azurnost-automatski-2026-12-09: sedmično, grupisano; patch/minor spaja zavisnosti-spoji poslije zelenog builda.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+      day: saturday
+    open-pull-requests-limit: 5
+    groups:
+      bezbjednost:
+        applies-to: security-updates
+        patterns: ["*"]
+      manje:
+        applies-to: version-updates
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: saturday
+    groups:
+      akcije:
+        patterns: ["*"]
