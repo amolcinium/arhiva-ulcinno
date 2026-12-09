@@ -68,7 +68,7 @@ const totalDated = records.length;
     </p>
 
     <!-- Bar chart (SVG, scrollable) -->
-    <div class="overflow-x-auto mb-10 border border-gold/40 rounded-sm bg-white/40 p-4">
+    <div class="overflow-x-auto mb-10 border border-gold/40 rounded-xs bg-white/40 p-4">
       <svg
         width={chartWidth}
         height={chartHeight + 10}
@@ -129,7 +129,7 @@ const totalDated = records.length;
         const yearMax = c + 99;
         const samples = recs.slice(0, 3);
         return (
-          <div class="border border-gold/40 rounded-sm bg-white/40 p-4">
+          <div class="border border-gold/40 rounded-xs bg-white/40 p-4">
             <div class="flex items-baseline justify-between mb-3">
               <h3 class="text-lg font-semibold">{centuryLabel(c)}</h3>
               <a

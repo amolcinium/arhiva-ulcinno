@@ -22,7 +22,7 @@ import { SOURCE_LABELS, SOURCE_COUNTRIES } from '../lib/supabase';
     <div id="compare-grid" class="hidden gap-4" style="display: none;"></div>
 
     <div id="actions" class="hidden mt-6 font-sans text-sm">
-      <button id="clear-btn" class="px-3 py-1 border border-gold/40 rounded-sm hover:bg-white/60">🗑 Očisti listu</button>
+      <button id="clear-btn" class="px-3 py-1 border border-gold/40 rounded-xs hover:bg-white/60">🗑 Očisti listu</button>
     </div>
   </article>
 
@@ -50,21 +50,21 @@ import { SOURCE_LABELS, SOURCE_COUNTRIES } from '../lib/supabase';
       }));
 
       grid.innerHTML = cards.map(c => {
-        if (c.error) return `<div class="border border-venetian rounded-sm p-3 bg-venetian/10 text-sm">${c._title || c.title}<br><em>Greška: ${c.error}</em></div>`;
+        if (c.error) return `<div class="border border-venetian rounded-xs p-3 bg-venetian/10 text-sm">${c._title || c.title}<br><em>Greška: ${c.error}</em></div>`;
         const m = c.metadata?.mentions;
         const ai = c.metadata?.ai_summary;
-        return `<div class="border border-gold/40 rounded-sm bg-white/40 dark:bg-ink/30 p-4 flex flex-col gap-2 min-w-0">
+        return `<div class="border border-gold/40 rounded-xs bg-white/40 dark:bg-ink/30 p-4 flex flex-col gap-2 min-w-0">
           <div class="flex justify-between items-start gap-2">
             <strong class="text-sm leading-tight">${(c.title || '').slice(0, 100)}</strong>
-            <button onclick="window.arhivaCompare.remove('${c.id}'); location.reload()" title="Ukloni" class="text-ink/50 hover:text-venetian flex-shrink-0">✕</button>
+            <button onclick="window.arhivaCompare.remove('${c.id}'); location.reload()" title="Ukloni" class="text-ink/50 hover:text-venetian shrink-0">✕</button>
           </div>
           <div class="text-xs font-sans flex flex-wrap gap-1">
-            <span class="px-1.5 py-0.5 bg-venetian/10 text-venetian rounded">${c.source || ''}</span>
-            ${c.date_text ? `<span class="px-1.5 py-0.5 bg-ink/10 rounded">${c.date_text.slice(0, 30)}</span>` : ''}
-            ${c.location ? `<span class="px-1.5 py-0.5 bg-ottoman/10 text-ottoman rounded">📍 ${c.location}</span>` : ''}
+            <span class="px-1.5 py-0.5 bg-venetian/10 text-venetian rounded-sm">${c.source || ''}</span>
+            ${c.date_text ? `<span class="px-1.5 py-0.5 bg-ink/10 rounded-sm">${c.date_text.slice(0, 30)}</span>` : ''}
+            ${c.location ? `<span class="px-1.5 py-0.5 bg-ottoman/10 text-ottoman rounded-sm">📍 ${c.location}</span>` : ''}
           </div>
           ${c.author ? `<p class="text-xs italic text-ink/70">${c.author.slice(0, 60)}</p>` : ''}
-          ${ai ? `<div class="text-xs p-2 bg-venetian/5 border-l-2 border-venetian rounded-sm"><strong>🤖 AI:</strong> ${ai.slice(0, 220)}…</div>` : ''}
+          ${ai ? `<div class="text-xs p-2 bg-venetian/5 border-l-2 border-venetian rounded-xs"><strong>🤖 AI:</strong> ${ai.slice(0, 220)}…</div>` : ''}
           ${c.snippet ? `<p class="text-xs line-clamp-4">${c.snippet.slice(0, 250)}…</p>` : ''}
           ${m ? `<div class="text-xs font-sans text-ink/60 mt-1">📍 ${m.total} pomena na ${m.by_page?.length || 0} strana</div>` : ''}
           <a href="/item/${c.id}" class="text-xs text-venetian hover:underline mt-auto">📖 Otvori detalje →</a>

@@ -9,7 +9,7 @@ import { LOCATIONS } from '../lib/supabase';
     <ul class="grid md:grid-cols-2 gap-3">
       {LOCATIONS.map((loc) => (
         <li>
-          <a href={`/?location=${loc.key}`} class="block p-4 border border-gold/40 rounded-sm bg-white/40 hover:bg-white/70 transition">
+          <a href={`/?location=${loc.key}`} class="block p-4 border border-gold/40 rounded-xs bg-white/40 hover:bg-white/70 transition">
             <strong class="text-lg">{loc.label.split(' / ')[0]}</strong>
             <p class="text-sm text-ink/70 font-sans mt-1">{loc.label.split(' / ').slice(1).join(' / ') || '—'}</p>
           </a>
